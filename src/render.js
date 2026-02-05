@@ -1,4 +1,4 @@
-import { setState, getState } from "./state.js";
+import { getState, setState } from "./state.js";
 
 export function render() {
   const root = document.getElementById("app");
@@ -20,37 +20,62 @@ export function render() {
     placeholder.textContent = "Tiers will appear here.";
     main.appendChild(placeholder);
   } else {
-    tiers.forEach(tier => {
+    tiers.forEach((tier, index) => {
       const div = document.createElement("div");
       div.textContent = tier.name;
-    main.appendChild(div);
+
+      const removeBtn = document.createElement("button");
+      removeBtn.textContent = "Remove";
+      removeBtn.addEventListener("click", () => {
+        const current = getState();
+        const newState = {
+          ...current,
+          tiers: current.tiers.filter((_, i) => i !== index)
+        };
+        setState(newState);
+        render();
+      });
+
+      div.appendChild(removeBtn);
+      main.appendChild(div);
     });
   }
 
-    const input = document.createElement("input");
-        input.type = "text";
-        input.placeholder = "New tier name";
-        input.id = "tier-input";
+  const input = document.createElement("input");
+  input.type = "text";
+  input.placeholder = "New tier name";
+  input.id = "tier-input";
 
-    const button = document.createElement("button");
-        button.textContent = "Add Tier";
-        button.addEventListener("click", () => {
+  const addBtn = document.createElement("button");
+  addBtn.textContent = "Add Tier";
+  addBtn.addEventListener("click", () => {
     const value = input.value.trim();
     if (!value) return;
 
     const current = getState();
+    if (current.tiers.some(t => t.name === value)) return;
+
     const newState = {
-        ...current,
-        tiers: [...current.tiers, { name: value }]
+      ...current,
+      tiers: [...current.tiers, { name: value }]
     };
     setState(newState);
     render();
     input.value = "";
   });
 
-    main.appendChild(input);
-    main.appendChild(button);
+  const resetBtn = document.createElement("button");
+  resetBtn.textContent = "Reset Page";
+  resetBtn.addEventListener("click", () => {
+    const newState = { tiers: [], items: [] };
+    setState(newState);
+    render();
+  });
 
-    root.appendChild(header);
-    root.appendChild(main);
+  main.appendChild(input);
+  main.appendChild(addBtn);
+  main.appendChild(resetBtn);
+
+  root.appendChild(header);
+  root.appendChild(main);
 }
