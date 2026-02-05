@@ -4,12 +4,16 @@ export function render(state) {
 
   root.textContent = "";
 
+  const header = document.createElement("header");
   const title = document.createElement("h1");
   title.textContent = "Tier List";
+  header.appendChild(title);
 
-  const placeholder = document.createElement("p");
-  placeholder.textContent = "No tiers or items yet.";
+  const main = document.createElement("main");
+  const tiersPlaceholder = document.createElement("p");
+  tiersPlaceholder.textContent = "Tiers will appear here.";
+  main.appendChild(tiersPlaceholder);
 
-  root.appendChild(title);
-  root.appendChild(placeholder);
+  root.appendChild(header);
+  root.appendChild(main);
 }
