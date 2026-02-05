@@ -10,9 +10,18 @@ export function render(state) {
   header.appendChild(title);
 
   const main = document.createElement("main");
-  const tiersPlaceholder = document.createElement("p");
-  tiersPlaceholder.textContent = "Tiers will appear here.";
-  main.appendChild(tiersPlaceholder);
+
+  if (!state.tiers || state.tiers.length === 0) {
+    const placeholder = document.createElement("p");
+    placeholder.textContent = "Tiers will appear here.";
+    main.appendChild(placeholder);
+  } else {
+    state.tiers.forEach(tier => {
+      const div = document.createElement("div");
+      div.textContent = tier.name;
+      main.appendChild(div);
+    });
+  }
 
   root.appendChild(header);
   root.appendChild(main);

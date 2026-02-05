@@ -1,12 +1,16 @@
-const STORAGE_KEY = "tier-list-state";
+const STORAGE_KEY = 'tier-list:state';
 
-export function load() {
-  const raw = localStorage.getItem(STORAGE_KEY);
-  if (!raw) return null;
-
+export function loadState() {
   try {
-    return JSON.parse(raw);
+    const raw = localStorage.getItem(STORAGE_KEY);
+    return raw ? JSON.parse(raw) : null;
   } catch {
     return null;
   }
+}
+
+export function saveState(state) {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch {}
 }
